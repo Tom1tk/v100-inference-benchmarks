@@ -50,4 +50,4 @@ GGML_CUDA_P2P=1 CUDA_DEVICE_ORDER=PCI_BUS_ID \
 
 ## Log
 
-- 2026-12-22: doc opened. Files on disk in `/root/qwen4/atomic/`, sm_70 builds in progress.
+- 2026-12-22: doc opened. Files on disk in `/root/qwen4/atomic/`, both sm_70 builds done (wisp needed a small compile fix, see HARDWARE.md); untested without a GPU.

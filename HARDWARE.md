@@ -29,7 +29,7 @@
 | Engine (`run-web-bench.sh`) | Tree | Notes |
 |---|---|---|
 | `mainline` | `/root/v100-llama.cpp` @ `de66854b` | Stock upstream, a worktree of `/root/glimmer-llama.cpp`. It already has both of the P100 patches, so no local patches |
-| `wisp` | `/root/wisp-v552` (wispoffates `p100-series-v5.52`) | The P100 serve tree. Its patches are Pascal-gated, so it should behave like upstream `0c602eb6` on sm_70 (to check in V2) |
+| `wisp` | `/root/wisp-v552` (wispoffates `p100-series-v5.52`) | The P100 serve tree. Its patches are Pascal-gated, so it should behave like upstream `0c602eb6` on sm_70 (to check in V2). Needs `patches/wisp-v552-sm70-mmvq.patch` (applied, uncommitted in the tree): v5.52 does not compile for sm_70 without it |
 
 ### What should change on V100 (hypotheses, unmeasured)
 
