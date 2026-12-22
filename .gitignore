@@ -1,0 +1,13 @@
+# Models live outside the repo
+*.gguf
+*.safetensors
+*.tmp
+*.swp
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# Generated sites: keep the source, never the deps
+sites/**/node_modules/
+sites/**/.pi-agent/
