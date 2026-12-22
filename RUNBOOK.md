@@ -56,7 +56,7 @@ Power cap and persistence don't survive a host reboot. Restore them to the value
 
 1. Bring-up (§1), user's limits first.
 2. Qwen4 V1 smoke and V2 engine A/B ([QWEN4.md](QWEN4.md)).
-3. Qwen4 levers, one per run: tensor vs layer, MTP, `-ub`/`-b`, NVLink if present.
+3. Qwen4 levers, one per run: tensor vs layer, MTP, `-ub`/`-b`.
 4. Qwen4 web bench against 799 s.
 5. Glimmer / Mistral 5 Nano only if the bring-up numbers suggest they could clear the bar.
 

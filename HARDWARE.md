@@ -41,4 +41,3 @@
   rationale all came from the P100. Re-check fork vs mainline rather than assuming the fork still wins.
 - **`-sm tensor` / NCCL.** The P100 rig failed NCCL init with "CUDA driver is a stub library", which is a container
   library issue, not a GPU one. If it persists, mainline needs `GGML_CUDA_ALLREDUCE=internal`.
-- **NVLink**, only if these are SXM2 cards on an NVLink board or bridge. Check with `nvidia-smi topo -m`.
