@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| GPUs | 2× Tesla V100, _form factor (PCIe / SXM2) and memory (16 / 32 GB) TBD on arrival_ |
+| GPUs | 2× Tesla V100 PCIe 16 GB (user, 2026-12-22). Published limits: 83 °C max operating, 87 °C slowdown, 90 °C shutdown, HBM max 85 °C, power cap 100-250 W. Confirm with `nvidia-smi -q` |
 | Previous | 2× Tesla P100 16 GB (sm_60), removed and sold 2026-12-22 |
 | Host | Proxmox; this container has 64 GB RAM (host 88 GB), slow HDDs |
-| Cooling | _TBD: the P100s were passive cards behind a custom shroud with an Arduino fan controller_ |
+| Cooling | Same as the P100s: passive cards, custom shroud, Arduino fan controller (user, 2026-12-22) |
 
 `nvidia-smi -q` and `nvidia-smi topo -m` go here at bring-up.
 
@@ -42,10 +42,3 @@
 - **`-sm tensor` / NCCL.** The P100 rig failed NCCL init with "CUDA driver is a stub library", which is a container
   library issue, not a GPU one. If it persists, mainline needs `GGML_CUDA_ALLREDUCE=internal`.
 - **NVLink**, only if these are SXM2 cards on an NVLink board or bridge. Check with `nvidia-smi topo -m`.
-
-
-### Open questions for the user
-
-- Which V100s: PCIe or SXM2 (on an adapter)? 16 or 32 GB? The note in QWEN4.md assumed 2× 16 GB.
-- Cooling: the same passive setup with the Arduino fan controller?
-

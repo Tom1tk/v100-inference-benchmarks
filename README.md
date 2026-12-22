@@ -24,7 +24,7 @@ Each model has its own document: setup, serve command, quality gates and a run j
 |---|---|---|---|---|
 | Qwen4-35B-A3B (AtomicChat Uncensored AD-Q4_K_M) | [QWEN4.md](QWEN4.md) | V-series | **Primary**, first up at bring-up | P100 baseline: 72.2 / 55.3 t/s (16k / 96k), web bench 799 s |
 | Muse Glimmer 1.5 30B | [GLIMMER.md](GLIMMER.md) | GV-series | Maybe: dense 30B, re-check only if V100 closes the gap | P100: 22.4 / 21.4 t/s, uncensored web bench 1,588 s |
-| Mistral 5 Nano (NemoChonk 95B-A7B) | [MISTRAL5-NANO.md](MISTRAL5-NANO.md) | MN-series | Maybe: fits in VRAM only if the cards are 32 GB | none |
+| Mistral 5 Nano (NemoChonk 95B-A7B) | [MISTRAL5-NANO.md](MISTRAL5-NANO.md) | MN-series | Parked: the cards are 16 GB, so only a 2-bit quant fits | none |
 | Nemotron Cascade-3 30B-A3B | [NEMOTRON-CASCADE3.md](NEMOTRON-CASCADE3.md) | — | Note only (P100 result) | P100: 68.4 / 59.9 t/s, web bench 1,347 s |
 
 **Replacement bar (user, 2026-12-19):** a model replaces Qwen4 only if it is **uncensored and faster**.

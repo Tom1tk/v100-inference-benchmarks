@@ -2,7 +2,7 @@
 
 ## Summary
 
-**Status: maybe, and it depends on the card memory.** Parked on P100 (2026-12-19, no runs). Source:
+**Status: parked. The V100s are 16 GB each (user, 2026-12-22), so only a 2-bit quant fits in VRAM.** Also parked on P100 (2026-12-19, no runs). Source:
 [mistralai/NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview).
 
 | | |

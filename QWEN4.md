@@ -45,8 +45,6 @@ GGML_CUDA_P2P=1 CUDA_DEVICE_ORDER=PCI_BUS_ID \
 | V5 | `-ub` 1024 vs 2048 | Prefill |
 | V6 | Web bench, index 10 | Real-use time against 799 s |
 
-If the cards are 32 GB: consider a higher quant (Q5/Q6) and f16 KV at 200k+ with vision before any speed lever.
-
 **Settled on P100, don't re-test without a reason:** quantized KV (rejected, Q26), Q4_0 experts (rejected, Q32),
 `--cache-ram 8192` (Q33), Q8_0 engram via `--ple` (Q34).
 
