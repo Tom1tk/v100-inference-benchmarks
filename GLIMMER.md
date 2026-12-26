@@ -22,7 +22,7 @@ than 2×.
   half of Qwen4's V100 speed, close it again.
 - GV2, only if GV1 is close: DFlash with the INT4 drafter (check that it's v2 first; v1 is excluded).
 
-Files on disk: `/root/glimmer/atomic-uncen/` (16.9 GB), `/root/glimmer/meta-int4/` (15.7 GB + mmproj + drafter).
+Weights deleted 2026-12-26 to free disk (user; may retry later). Sources: AtomicChat Uncensored Q4_K_M (16.9 GB), Meta INT4 Q4_K (15.7 GB + mmproj + drafter). Patches and notes are kept in `/root/glimmer/`.
 The P100 serve unit is kept for reference as
 [scripts/glimmer/glimmer-p100-reference.service](scripts/glimmer/glimmer-p100-reference.service). Don't install it as is.
 

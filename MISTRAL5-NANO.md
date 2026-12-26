@@ -10,7 +10,7 @@ overturned the second part: a near-identical rig reports **~1,850 t/s prefill an
 - **Quant:** native MXFP4 experts (UD-Q4_K_XL, 53.4 GB). Avoid 2-bit.
 - **Against Qwen4:** probably slower on the same engine (~91 vs 117-123 t/s, [QWEN4.md](QWEN4.md)), so it is unlikely to
   meet the "uncensored and faster" bar. The case for it is quality: AA Intelligence Index 35.6 (max effort) vs 24.7.
-- **Blockers:** disk (~17 GB free, ~57 GB needed with the MTP head), RAM against the 40G cap, and young code.
+- **Blockers:** RAM against the 40G cap, and young code.
 
 All speeds and quality figures below are **other people's reports**, mostly single runs with different prompts. Don't
 compare rows closely.
@@ -101,7 +101,7 @@ same generation with 14 cores (E5-2680 v4), so expect lower decode when experts 
 
 | Run | What | Stop if |
 |---|---|---|
-| MN0 | No GPU: free ~60 GB of disk, build `strata-nemochonk` for sm_70, find the flags that keep all weights in pinned RAM | It can't avoid reading experts from disk |
+| MN0 | No GPU: build `strata-nemochonk` for sm_70, find the flags that keep all weights in pinned RAM | It can't avoid reading experts from disk |
 | MN1 | Smoke with native MXFP4 + MTP; record RAM, VRAM, P2P and PCIe width | RAM goes over the 40G cap |
 | MN2 | 16k / 96k, 3 reps, against the Qwen4 winner | Decode is far below Qwen4 |
 | MN3 | Web bench, only if the user wants the quality at that speed | - |
