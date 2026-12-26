@@ -30,7 +30,7 @@ CTX="${CTX:-32768}"                 # agentic transcripts run long; drop to 1638
 STAGE_TIMEOUT="${STAGE_TIMEOUT:-3600}"
 LOAD_TIMEOUT="${LOAD_TIMEOUT:-900}" # model load is 4-8 min; 15 min covers disk contention
 
-ABORT_TEMP="${ABORT_TEMP:-80}"   # PLACEHOLDER: P100 value. Set the V100 limit from CLAUDE.md once the user has set it
+ABORT_TEMP="${ABORT_TEMP:-80}"   # V100 limit, GPU and HBM (user, 2026-12-26)
 RAM_LIMIT="${RAM_LIMIT:-17500000000}"  # cgroup anon+shmem kill line (pinned engram shows as shmem, Q23): user ceiling 18 GB for model loads (2026-12-07)
 PREFLIGHT_TEMP=70
 

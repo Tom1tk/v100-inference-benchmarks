@@ -6,7 +6,7 @@ The procedure for runs on this rig. Follow it in order. §4 is the work queue.
 
 ## 0. Non-negotiables
 
-1. **Abort at the user's V100 limit** (CLAUDE.md; 80 °C placeholder until it's set). Every driver runs
+1. **Abort at the user's V100 limit** (80 °C, GPU core or HBM; CLAUDE.md). Every driver runs
    `scripts/gpu-monitor.sh` with `ABORT_TEMP`.
 2. **Electricity is real money.** Rule zero: does this run change what goes in the serve command? If not, park it here
    with the reason. Short runs, abort early.
@@ -21,9 +21,8 @@ The procedure for runs on this rig. Follow it in order. §4 is the work queue.
 
 1. **Host side (user):** install the cards. Check that the host driver is still 580.x and that the container still
    gets `/dev/nvidia*`. In the container, `nvidia-smi` should list 2× Tesla V100.
-2. **Limits (user call, before any load):** thermal abort temperature, power cap and fan-controller calibration for
-   the V100s. The P100 rules (80 °C abort, 200 W cap, 220 W ceiling) don't carry over automatically. Record them in
-   CLAUDE.md and RUNBOOK.md.
+2. **Limits (set 2026-12-26):** 80 °C kill on GPU core or HBM; power cap applied by the user at boot. Before any load, check
+   that `temperature.memory` reads a number and that the cap is in place.
 3. Record `nvidia-smi -q` (name, memory, PCIe gen/width, clocks, slowdown/shutdown temps) and `nvidia-smi topo -m` in
    HARDWARE.md.
 4. **V1 smoke:** `qwen4-v100-vision` start by hand → 17×23 / Canberra prompt, one 16k decode. Check VRAM, temps.
@@ -42,7 +41,7 @@ nvidia-smi --query-compute-apps=pid,used_memory --format=csv   # expect empty: s
 df -h /root
 ```
 
-Power cap and persistence don't survive a host reboot. Restore them to the values the user set (CLAUDE.md).
+The user's boot setup applies the power cap. Read it, don't change it.
 
 ## 3. Running
 

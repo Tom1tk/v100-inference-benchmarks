@@ -7,11 +7,9 @@ re-derived from context.
 
 ## Hard limits
 
-1. **No GPU load until the user has set the V100 limits.** The abort temperature, power cap and fan settings are the
-   user's call at bring-up (RUNBOOK §1). Until they are recorded here, the placeholder is **abort at 80 °C** (the P100
-   value) and no power-cap changes.
-   - Abort temperature: _TBD (user); proposed 80 °C_
-   - Power cap: _TBD (user); proposed 200 W_
+1. **Kill the load at 80 °C, GPU core or HBM** (user, 2026-12-26; the cards shut off and drop out at 83 °C). Benchmarks use
+   `scripts/gpu-monitor.sh`, the serve unit uses `scripts/serve-temp-guard.sh`.
+   - Power cap: set by the user as root at boot. Don't change it.
 2. **Every run costs the user real electricity.** Rule zero for every arm: **"do we really need to test this?"** Use
    short runs, never re-measure a settled lever, abort early, and build skip conditions into drivers. Hypothesis
    A/Bs use at least 3 reps; REPS=10 is only for a final report.

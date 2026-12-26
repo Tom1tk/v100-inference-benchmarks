@@ -55,6 +55,7 @@ Extras: MTP head Q8 3.5 GB, vision projector 1.8-3.4 GB.
 | Build | GB | Notes |
 |---|---|---|
 | [AtomicChat](https://huggingface.co/AtomicChat/NemoChonk-Nano-95B-A7B-Uncensored-GGUF) MXFP4 / Q4_K_M / Q3_K_M | 53.4 / 59.1 / 47.6 | Same publisher as our Qwen4. Its card says its prompts don't establish that refusals drop |
+| **[Heretic](https://huggingface.co/synthetic0x/NemoChonk-Nano-95B-A7B-Heretic-GGUF) MXFP4_MOE** (proposed) | 55.2 | Original 4-bit experts untouched, MTP head built in. Author's tests: refusals 18/24 → 0/24, MMLU-Pro 168 unchanged |
 | [Heretic](https://huggingface.co/synthetic0x/NemoChonk-Nano-95B-A7B-Heretic-GGUF) Q3_K_M | 49.5 | 0/24 refusals, KLD 0.087. Run on 2× P100 |
 | [Abiray GSQ-RCO](https://huggingface.co/Abiray/NemoChonk-Nano-95B-A7B-Preview-Uncensored-GSQ-RCO-GGUF) IQ3_XXS / IQ2_S | 37.2 / 34.3 | ISTA's experts unchanged; claimed KLD 0.013 |
 | [NCV1 vector](https://huggingface.co/alesha-pro/Mistral-5-Nano-95B-A7B-Uncensored-Strata) | 0.001 | Runtime switch on unmodified weights, 0/64 refusals claimed. [Volta patch](https://github.com/kungfreddie/strata-ncv1-volta) is for the pack engine, tested on one V100 32 GB |
