@@ -55,7 +55,7 @@ Extras: MTP head Q8 3.5 GB, vision projector 1.8-3.4 GB.
 | Build | GB | Notes |
 |---|---|---|
 | [AtomicChat](https://huggingface.co/AtomicChat/NemoChonk-Nano-95B-A7B-Uncensored-GGUF) MXFP4 / Q4_K_M / Q3_K_M | 53.4 / 59.1 / 47.6 | Same publisher as our Qwen4. Its card says its prompts don't establish that refusals drop |
-| **[Heretic](https://huggingface.co/synthetic0x/NemoChonk-Nano-95B-A7B-Heretic-GGUF) MXFP4_MOE** (proposed) | 55.2 | Original 4-bit experts untouched, MTP head built in. Author's tests: refusals 18/24 → 0/24, MMLU-Pro 168 unchanged |
+| **[Heretic](https://huggingface.co/synthetic0x/NemoChonk-Nano-95B-A7B-Heretic-GGUF) MXFP4_MOE** (chosen, downloaded) | 55.2 | Original 4-bit experts untouched, MTP head built in. Author's tests: refusals 18/24 → 0/24, MMLU-Pro 168 unchanged |
 | [Heretic](https://huggingface.co/synthetic0x/NemoChonk-Nano-95B-A7B-Heretic-GGUF) Q3_K_M | 49.5 | 0/24 refusals, KLD 0.087. Run on 2× P100 |
 | [Abiray GSQ-RCO](https://huggingface.co/Abiray/NemoChonk-Nano-95B-A7B-Preview-Uncensored-GSQ-RCO-GGUF) IQ3_XXS / IQ2_S | 37.2 / 34.3 | ISTA's experts unchanged; claimed KLD 0.013 |
 | [NCV1 vector](https://huggingface.co/alesha-pro/Mistral-5-Nano-95B-A7B-Uncensored-Strata) | 0.001 | Runtime switch on unmodified weights, 0/64 refusals claimed. [Volta patch](https://github.com/kungfreddie/strata-ncv1-volta) is for the pack engine, tested on one V100 32 GB |
@@ -107,9 +107,10 @@ same generation with 14 cores (E5-2680 v4), so expect lower decode when experts 
 | MN2 | 16k / 96k, 3 reps, against the Qwen4 winner | Decode is far below Qwen4 |
 | MN3 | Web bench, only if the user wants the quality at that speed | - |
 
-Choose the uncensored build before downloading, so only one ~53 GB file is fetched (about 1.5 h at 10 MB/s).
+Build: Heretic MXFP4_MOE + BF16 vision projector, in `/root/mistral5/heretic/` (58.6 GB, SHA-256 verified; `fetch.sh` there pins the revision).
 
 ## Log
 
 - 2026-12-22: carried over; parked because the cards are 16 GB.
 - 2026-12-26: desk research on quants and engines. Un-parked: hybrid engines make native 4-bit plausible on 2× 16 GB PCIe.
+- 2026-12-27: Heretic MXFP4_MOE and its vision projector downloaded and verified (user choice). Not loaded in any engine yet.

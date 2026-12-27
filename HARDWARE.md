@@ -18,7 +18,7 @@
 | Driver | 580.178.04 (from the host). **The 580 branch is the last one that supports Volta, so don't upgrade the driver past it.** The container's driver libraries must match the host's version. |
 | CUDA toolkit | 12.0. sm_70 is supported. **CUDA 13 drops sm_70, so don't move to it.** |
 | Container | 64 GB RAM. The RAM rules are unchanged: serve MemoryMax 40G, builds -j4, nothing served from disk. |
-| Disk | 74 GB free on `/` (2026-12-26, after deleting the Glimmer and Nemotron weights). |
+| Disk | 19 GB free on `/` (2026-12-27, after downloading Mistral 5 Nano). |
 
 
 ## Builds (2026-12-22)
